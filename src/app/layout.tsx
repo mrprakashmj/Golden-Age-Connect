@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { AppHeader } from '@/components/layout/app-header';
 import { AppFooter } from '@/components/layout/app-footer';
 import { ReadingGuide } from '@/components/reading-guide';
+import { AuthProvider } from '@/components/auth-provider';
 
 export const metadata: Metadata = {
   title: 'GoldenAgeConnect',
@@ -31,13 +32,15 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased',
         )}
       >
-        <div className="relative flex min-h-dvh flex-col">
-          <AppHeader />
-          <main className="flex-1">{children}</main>
-          <AppFooter />
-        </div>
-        <Toaster />
-        <ReadingGuide />
+        <AuthProvider>
+          <div className="relative flex min-h-dvh flex-col">
+            <AppHeader />
+            <main className="flex-1">{children}</main>
+            <AppFooter />
+          </div>
+          <Toaster />
+          <ReadingGuide />
+        </AuthProvider>
       </body>
     </html>
   );
