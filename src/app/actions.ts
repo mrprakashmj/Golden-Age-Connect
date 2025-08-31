@@ -27,3 +27,26 @@ export async function handleSummarize(formData: FormData) {
     return { success: false, error: 'Could not generate summary. Please try again.' };
   }
 }
+
+const newsletterSchema = z.object({
+  email: z.string().email(),
+});
+
+export async function handleNewsletterSubscribe(formData: FormData) {
+  try {
+    const validatedData = newsletterSchema.parse({
+      email: formData.get('email'),
+    });
+    
+    // In a real app, you would save this to your database
+    console.log(`New newsletter subscription: ${validatedData.email}`);
+
+    return { success: true };
+  } catch (error) {
+    console.error(error);
+    if (error instanceof z.ZodError) {
+      return { success: false, error: "Please enter a valid email address." };
+    }
+    return { success: false, error: 'Could not subscribe. Please try again.' };
+  }
+}

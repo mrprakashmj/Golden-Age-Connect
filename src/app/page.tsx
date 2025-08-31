@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { NewsletterForm } from '@/components/newsletter-form';
 
 export default function Home() {
   return (
@@ -74,6 +75,22 @@ export default function Home() {
                 </div>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-secondary py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-5xl font-bold">
+              Stay Updated with GoldenAgeConnect
+            </h2>
+            <p className="mt-4 text-xl text-muted-foreground">
+              Join our community to receive the latest articles, tips, and news directly in your inbox.
+            </p>
+            <div className="mt-8">
+              <NewsletterForm />
+            </div>
           </div>
         </div>
       </section>
