@@ -4,7 +4,7 @@
 
 body {
   font-family: 'PT Sans', sans-serif;
-  font-size: 1rem;
+  /* font-size is now controlled by the root element */
 }
 
 .text-lg { font-size: 1.125rem; }
@@ -74,8 +74,11 @@ body {
   * {
     @apply border-border;
   }
+  html {
+    font-size: 16px; /* Default root font size */
+    transition: font-size 0.3s ease-in-out;
+  }
   body {
     @apply bg-background text-foreground;
-    transition: font-size 0.3s ease-in-out;
   }
 }

@@ -12,26 +12,26 @@ type ArticlePageProps = {
 
 const articleStyles = `
   .article-content h3 {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
+    font-size: 1.5em; /* Use em for scaling relative to parent */
+    line-height: 1.4;
     font-weight: 700;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+    margin-top: 2em;
+    margin-bottom: 1em;
   }
   .article-content p, .article-content li {
-    font-size: 1.25rem;
-    line-height: 2rem;
+    font-size: 1.1em; /* Use em for scaling relative to parent */
+    line-height: 1.8;
   }
   .article-content p {
-     margin-bottom: 1.5rem;
+     margin-bottom: 1.5em;
   }
   .article-content ul {
     list-style-type: disc;
-    padding-left: 2.5rem;
-    margin-bottom: 1.5rem;
+    padding-left: 2.5em;
+    margin-bottom: 1.5em;
   }
   .article-content li {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.75em;
   }
   .article-content strong {
     font-weight: 700;
@@ -63,7 +63,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
       <div className="container mx-auto max-w-4xl px-4 py-12 md:py-20">
         <header className="mb-8">
           <Breadcrumbs items={breadcrumbItems} />
-          <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight">
+          <h1 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">
             {article.title}
           </h1>
           <p className="mt-4 text-xl md:text-2xl text-muted-foreground">

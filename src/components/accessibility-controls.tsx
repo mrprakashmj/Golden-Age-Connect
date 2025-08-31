@@ -40,7 +40,8 @@ export function AccessibilityControls() {
   useEffect(() => {
     if (!isMounted) return;
     
-    document.body.style.fontSize = `${FONT_SIZES[fontSizeIndex].size}rem`;
+    // Apply font size to the root element (html) for 'rem' units to work globally
+    document.documentElement.style.fontSize = `${FONT_SIZES[fontSizeIndex].size * 16}px`;
     document.cookie = `${FONT_SIZE_COOKIE}=${fontSizeIndex}; path=/; max-age=31536000`;
   }, [fontSizeIndex, isMounted]);
 
