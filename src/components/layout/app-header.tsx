@@ -34,7 +34,7 @@ export function AppHeader() {
         <div className="ml-auto flex items-center gap-4 md:gap-6">
           <div className="hidden items-center gap-2 text-lg font-semibold sm:flex">
             <Phone className="h-6 w-6" />
-            <span>(123) 456-7890</span>
+            <span>82209 96259</span>
           </div>
           <AccessibilityControls />
         </div>

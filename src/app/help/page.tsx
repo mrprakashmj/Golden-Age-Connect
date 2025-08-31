@@ -74,7 +74,7 @@ export default function HelpPage() {
           Need Help?
         </h1>
         <p className="mt-4 text-xl md:text-2xl text-muted-foreground">
-          We're here for you. Send us a message below, or call us at (123) 456-7890.
+          We're here for you. Send us a message below, or call us at 82209 96259.
         </p>
       </div>
 
