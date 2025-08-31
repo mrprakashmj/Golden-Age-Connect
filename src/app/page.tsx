@@ -14,16 +14,24 @@ import { ArrowRight } from 'lucide-react';
 export default function Home() {
   return (
     <div className="flex flex-col">
-      <section className="bg-secondary py-20 md:py-32">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-secondary-foreground">
+      <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white">
+        <Image
+          src="https://picsum.photos/1920/1080"
+          alt="An older couple smiling and using a tablet together, representing joyful connection through technology."
+          fill
+          className="object-cover -z-10 brightness-50"
+          data-ai-hint="happy elderly"
+          priority
+        />
+        <div className="container mx-auto px-4">
+          <h1 className="text-4xl md:text-7xl font-bold tracking-tight">
             Welcome to GoldenAgeConnect
           </h1>
-          <p className="mt-6 max-w-3xl mx-auto text-xl md:text-2xl text-secondary-foreground/80">
+          <p className="mt-6 max-w-3xl mx-auto text-xl md:text-2xl">
             A simple, friendly, and helpful place for you to explore the digital world with confidence and ease.
           </p>
           <div className="mt-10">
-            <Button asChild size="lg" className="text-lg md:text-xl px-8 py-6">
+            <Button asChild size="lg" className="text-lg md:text-xl px-8 py-6 bg-white text-primary hover:bg-white/90">
               <Link href="/#articles">Explore Articles</Link>
             </Button>
           </div>
