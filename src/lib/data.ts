@@ -12,7 +12,7 @@ export const articles: Article[] = [
     slug: 'staying-active-for-a-healthy-heart',
     title: 'Staying Active for a Healthy Heart',
     excerpt: 'Discover simple and effective exercises you can do at home to keep your heart strong and healthy.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=1',
     imageHint: 'elderly couple exercising',
     content: `
       <p>Keeping your heart healthy is one of the most important things you can do for your overall well-being. As we get older, regular physical activity becomes even more crucial. But you don't need a gym membership or fancy equipment to stay active. There are many simple and enjoyable ways to get your body moving right from the comfort of your home or neighborhood.</p>
@@ -35,7 +35,7 @@ export const articles: Article[] = [
     slug: 'navigating-the-internet-safely',
     title: 'Navigating the Internet Safely',
     excerpt: 'Learn key tips to protect your personal information and enjoy the online world with confidence.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=2',
     imageHint: 'person using laptop',
     content: `
       <p>The internet is a wonderful tool for connecting with loved ones, learning new things, and managing daily tasks. However, it's also important to be aware of online safety to protect your personal information. With a few simple precautions, you can browse the web with peace of mind.</p>
@@ -59,7 +59,7 @@ export const articles: Article[] = [
     slug: 'delicious-and-nutritious-recipes',
     title: 'Delicious and Nutritious Recipes',
     excerpt: 'Explore easy-to-make recipes that are packed with flavor and essential nutrients for a vibrant life.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=3',
     imageHint: 'healthy food',
     content: `
       <p>Eating well is a cornerstone of good health, and it can be a delicious adventure! A balanced diet gives your body the nutrients it needs to stay strong, energetic, and resilient. Here are a couple of simple, nutritious recipes that are easy to prepare and taste wonderful.</p>
@@ -85,7 +85,7 @@ export const articles: Article[] = [
     slug: 'connecting-with-family-online',
     title: 'Connecting with Family Online',
     excerpt: 'Learn how to use video calls and social media to stay in touch with your loved ones, no matter the distance.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=4',
     imageHint: 'family video call',
     content: `
       <p>Technology has made it easier than ever to stay connected with family and friends, even if they live far away. Video calls and social media are wonderful tools for sharing moments and staying part of each other's lives.</p>
@@ -110,7 +110,7 @@ export const articles: Article[] = [
     slug: 'the-joy-of-gardening',
     title: 'The Joy of Gardening: A Hobby That Nurtures',
     excerpt: 'Discover the many benefits of gardening, from gentle physical activity to the peace of mind it brings.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=5',
     imageHint: 'person gardening',
     content: `
       <p>Gardening is more than just a way to beautify your surroundings; it's a rewarding hobby that nurtures both the body and the soul. Whether you have a large yard or a small balcony, you can experience the joy of helping things grow.</p>
@@ -135,7 +135,7 @@ export const articles: Article[] = [
     slug: 'brain-games-to-stay-sharp',
     title: 'Keep Your Mind Sharp with Fun Brain Games',
     excerpt: 'Engage your brain with puzzles, games, and activities that boost cognitive function and memory.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=6',
     imageHint: 'senior playing chess',
     content: `
       <p>Just like our bodies, our minds need exercise to stay in top shape. Engaging in mentally stimulating activities can help improve memory, concentration, and problem-solving skills. The best part is, it can be a lot of fun!</p>
@@ -158,7 +158,7 @@ export const articles: Article[] = [
     slug: 'volunteering-in-your-community',
     title: 'The Fulfillment of Volunteering',
     excerpt: 'Discover how giving your time and skills to a cause you care about can enrich your life and community.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=7',
     imageHint: 'people volunteering',
     content: `
       <p>Retirement can be the perfect time to give back to your community and explore new passions. Volunteering offers a powerful way to stay active, social, and engaged, all while making a meaningful difference.</p>
@@ -181,7 +181,7 @@ export const articles: Article[] = [
     slug: 'financial-tips-for-seniors',
     title: 'Smart Financial Tips for a Secure Retirement',
     excerpt: 'Learn practical advice for managing your finances, avoiding scams, and making your money last.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=8',
     imageHint: 'person budgeting',
     content: `
       <p>Managing your finances wisely is key to a comfortable and worry-free retirement. With a little planning, you can make your savings last and protect yourself from common financial pitfalls.</p>
@@ -206,7 +206,7 @@ export const articles: Article[] = [
     slug: 'travel-tips-for-seniors',
     title: 'Accessible Travel: See the World at Any Age',
     excerpt: 'Explore tips and resources for planning safe, comfortable, and enjoyable trips in your golden years.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=9',
     imageHint: 'couple traveling',
     content: `
       <p>Your adventurous spirit doesn't have to dim with age! Travel can be a fantastic way to stay active, explore new cultures, and create lasting memories. With the right planning, you can ensure your journeys are both exciting and comfortable.</p>
@@ -231,7 +231,7 @@ export const articles: Article[] = [
     slug: 'mindfulness-for-stress-reduction',
     title: 'The Power of Mindfulness for Stress Reduction',
     excerpt: 'Learn simple mindfulness techniques to calm your mind, reduce anxiety, and improve your overall well-being.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=10',
     imageHint: 'person meditating',
     content: `
       <p>In our busy world, it's easy to feel overwhelmed and stressed. Mindfulness is the practice of paying attention to the present moment without judgment. It's a simple yet powerful tool that can help you find calm and clarity.</p>
@@ -253,7 +253,7 @@ export const articles: Article[] = [
     slug: 'home-safety-checklist',
     title: 'A Home Safety Checklist for Seniors',
     excerpt: 'Simple modifications and habits to prevent falls and make your home a safer, more comfortable place to live.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=11',
     imageHint: 'safe home interior',
     content: `
       <p>Your home should be your sanctuary, a place where you feel safe and secure. As we get older, our risk of falls and other accidents at home can increase. A few simple adjustments can make a big difference in ensuring your home remains a safe environment.</p>
@@ -281,7 +281,7 @@ export const articles: Article[] = [
     slug: 'understanding-your-medications',
     title: 'Managing Your Medications Effectively',
     excerpt: 'Tips for keeping track of your prescriptions, understanding their purpose, and taking them safely.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=12',
     imageHint: 'pills medicine',
     content: `
       <p>As we age, it's common to have multiple medications to manage different health conditions. Proper medication management is crucial for your health and safety. Staying organized and informed can help you avoid dangerous mistakes.</p>
@@ -311,7 +311,7 @@ export const articles: Article[] = [
     slug: 'the-benefits-of-a-pet',
     title: 'The Wonderful Benefits of Pet Companionship',
     excerpt: 'Discover how a furry friend can bring joy, reduce stress, and even improve your physical health.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=13',
     imageHint: 'elderly person with dog',
     content: `
       <p>The bond between humans and animals is a special one. For seniors, a pet can provide companionship, purpose, and a wealth of health benefits. Whether it's a playful dog or a purring cat, an animal friend can make a world of difference.</p>
@@ -332,7 +332,7 @@ export const articles: Article[] = [
     slug: 'exploring-creative-hobbies',
     title: 'Unleash Your Creativity: Fun Hobbies to Try',
     excerpt: 'It\'s never too late to pick up a paintbrush, a pen, or a ball of yarn. Explore the joy of creative expression.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=14',
     imageHint: 'person painting',
     content: `
       <p>Engaging in creative hobbies is a fantastic way to express yourself, learn new skills, and keep your mind sharp. The retirement years are the perfect opportunity to dive into activities you've always wanted to try.</p>
@@ -357,7 +357,7 @@ export const articles: Article[] = [
     slug: 'staying-socially-connected',
     title: 'The Importance of Staying Socially Connected',
     excerpt: 'Explore ways to maintain strong social ties and build new friendships to support your well-being.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=15',
     imageHint: 'seniors socializing',
     content: `
       <p>Humans are social creatures. Maintaining connections with friends, family, and your community is vital for both mental and emotional health, especially as we age. Strong social ties can ward off feelings of loneliness and keep your mind engaged.</p>
@@ -383,7 +383,7 @@ export const articles: Article[] = [
     slug: 'healthy-sleep-habits',
     title: 'A Guide to Better Sleep for Seniors',
     excerpt: 'Learn how to improve your sleep quality with simple lifestyle adjustments and a relaxing bedtime routine.',
-    imageUrl: 'https://picsum.photos/600/400',
+    imageUrl: 'https://picsum.photos/600/400?random=16',
     imageHint: 'peaceful bedroom',
     content: `
       <p>A good night's sleep is essential for your physical and mental health. It helps with memory, mood, and allows your body to repair itself. While sleep patterns can change as we age, there are many things you can do to improve the quality of your rest.</p>
