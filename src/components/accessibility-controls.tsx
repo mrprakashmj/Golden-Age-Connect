@@ -9,11 +9,12 @@ import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 
 const FONT_SIZES = [
-  { name: 'Default', className: 'text-base' },
-  { name: 'Medium', className: 'text-lg' },
-  { name: 'Large', className: 'text-xl' },
-  { name: 'Extra Large', className: 'text-2xl' },
+  { name: 'Default', size: 1 },
+  { name: 'Medium', size: 1.1 },
+  { name: 'Large', size: 1.25 },
+  { name: 'Extra Large', size: 1.5 },
 ];
+
 const FONT_SIZE_COOKIE = 'gac_font_size';
 const HIGH_CONTRAST_COOKIE = 'gac_high_contrast';
 const READING_GUIDE_COOKIE = 'gac_reading_guide';
@@ -39,8 +40,7 @@ export function AccessibilityControls() {
   useEffect(() => {
     if (!isMounted) return;
     
-    FONT_SIZES.forEach(size => document.body.classList.remove(size.className));
-    document.body.classList.add(FONT_SIZES[fontSizeIndex].className);
+    document.body.style.fontSize = `${FONT_SIZES[fontSizeIndex].size}rem`;
     document.cookie = `${FONT_SIZE_COOKIE}=${fontSizeIndex}; path=/; max-age=31536000`;
   }, [fontSizeIndex, isMounted]);
 
