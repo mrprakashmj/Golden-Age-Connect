@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { notFound, useSearchParams } from 'next/navigation';
+import { notFound, useSearchParams, useParams } from 'next/navigation';
 import { articles } from '@/lib/data';
 import { AccessibleImage } from '@/components/accessible-image';
 import { SummarizeButton } from '@/components/summarize-button';
@@ -16,53 +16,49 @@ import {
 import { Languages } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-type ArticlePageProps = {
-  params: {
-    slug: string;
-  };
-};
-
 const articleStyles = `
   .article-content h3 {
-    font-size: 1.5em; /* Use em for scaling relative to parent */
+    font-size: 1.5rem; /* Use rem for scalability */
     line-height: 1.4;
     font-weight: 700;
-    margin-top: 2em;
-    margin-bottom: 1em;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
   }
   .article-content p, .article-content li {
-    font-size: 1.1em; /* Use em for scaling relative to parent */
+    font-size: 1.1rem; /* Use rem for scalability */
     line-height: 1.8;
   }
   .article-content p {
-     margin-bottom: 1.5em;
+     margin-bottom: 1.5rem;
   }
   .article-content ul {
     list-style-type: disc;
-    padding-left: 2.5em;
-    margin-bottom: 1.5em;
+    padding-left: 2.5rem;
+    margin-bottom: 1.5rem;
   }
   .article-content li {
-    margin-bottom: 0.75em;
+    margin-bottom: 0.75rem;
   }
   .article-content strong {
     font-weight: 700;
   }
 `;
 
-export default function ArticlePage({ params }: ArticlePageProps) {
+export default function ArticlePage() {
   const router = useRouter();
+  const params = useParams();
   const searchParams = useSearchParams();
+  const slug = params.slug as string;
   const lang = searchParams.get('lang') || 'en';
 
-  const article = articles.find((a) => a.slug === params.slug);
+  const article = articles.find((a) => a.slug === slug);
 
   if (!article) {
     notFound();
   }
 
   const handleLangChange = (newLang: string) => {
-    router.push(`/articles/${params.slug}?lang=${newLang}`);
+    router.push(`/articles/${slug}?lang=${newLang}`);
   };
   
   const currentContent = article.translations[lang as keyof typeof article.translations] || article.translations.en;
@@ -128,5 +124,3 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     </>
   );
 }
-
-    
