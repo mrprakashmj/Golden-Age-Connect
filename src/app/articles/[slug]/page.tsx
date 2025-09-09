@@ -69,6 +69,12 @@ export default function ArticlePage() {
     { label: 'Articles', href: '/#articles' },
     { label: currentContent.title },
   ];
+  
+  const languageMap: { [key: string]: string } = {
+    en: "English",
+    ta: "Tamil",
+    hi: "Hindi",
+  };
 
   return (
     <>
@@ -103,7 +109,7 @@ export default function ArticlePage() {
         </header>
         
         <div className="my-10 flex justify-center">
-          <SummarizeButton content={currentContent.content} />
+          <SummarizeButton content={currentContent.content} language={languageMap[lang]} />
         </div>
 
         <article className="mx-auto max-w-none">

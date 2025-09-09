@@ -5,6 +5,7 @@ import { z } from 'zod';
 
 const summarizeSchema = z.object({
   content: z.string(),
+  language: z.string().optional(),
 });
 
 export async function handleSummarize(formData: FormData) {
@@ -17,7 +18,10 @@ export async function handleSummarize(formData: FormData) {
     // Remove HTML tags for better summarization
     const cleanedContent = rawContent.replace(/<[^>]*>/g, ' ');
 
-    const validatedData = summarizeSchema.parse({ content: cleanedContent });
+    const validatedData = summarizeSchema.parse({ 
+      content: cleanedContent,
+      language: formData.get('language') || 'English'
+    });
     
     const result = await summarizeContent(validatedData);
 
