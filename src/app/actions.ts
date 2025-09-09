@@ -2,6 +2,9 @@
 
 import { summarizeContent } from '@/ai/flows/content-summarization';
 import { z } from 'zod';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+
 
 const summarizeSchema = z.object({
   content: z.string(),
@@ -42,8 +45,10 @@ export async function handleNewsletterSubscribe(formData: FormData) {
       email: formData.get('email'),
     });
     
-    // In a real app, you would save this to your database
-    console.log(`New newsletter subscription: ${validatedData.email}`);
+    await addDoc(collection(db, "newsletter-subscriptions"), {
+      email: validatedData.email,
+      subscribedAt: serverTimestamp(),
+    });
 
     return { success: true };
   } catch (error) {
@@ -65,4 +70,34 @@ export async function handleLogin(formData: FormData) {
 export async function handleSignup(formData: FormData) {
   console.log("Signup attempt with:", formData.get('email'));
   return { success: true, message: "Signed up successfully (simulated)." };
+}
+
+const helpFormSchema = z.object({
+  name: z.string().min(2, { message: "Please enter your name." }),
+  email: z.string().email({ message: "Please enter a valid email address." }),
+  message: z.string().min(10, { message: "Please tell us a little more in your message." }),
+});
+
+export async function handleHelpRequest(formData: FormData) {
+  try {
+    const validatedData = helpFormSchema.parse({
+      name: formData.get('name'),
+      email: formData.get('email'),
+      message: formData.get('message'),
+    });
+
+    await addDoc(collection(db, "help-requests"), {
+      ...validatedData,
+      submittedAt: serverTimestamp(),
+    });
+
+    return { success: true };
+  } catch (error) {
+    console.error(error);
+    if (error instanceof z.ZodError) {
+      // This can happen if client-side validation is bypassed
+      return { success: false, error: "The data provided was invalid. Please check the form and try again." };
+    }
+    return { success: false, error: "We couldn't submit your request. Please try again later." };
+  }
 }

@@ -17,8 +17,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Loader2 } from "lucide-react";
+import { handleHelpRequest } from "@/app/actions";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -34,7 +35,7 @@ const formSchema = z.object({
 
 export default function HelpPage() {
   const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,17 +47,28 @@ export default function HelpPage() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsSubmitting(true);
-    // Simulate network request
-    setTimeout(() => {
-      console.log(values); // In a real app, you would send this to a server
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for contacting us. We will get back to you soon.",
-      });
-      form.reset();
-      setIsSubmitting(false);
-    }, 1000);
+    startTransition(async () => {
+      const formData = new FormData();
+      formData.append('name', values.name);
+      formData.append('email', values.email);
+      formData.append('message', values.message);
+
+      const result = await handleHelpRequest(formData);
+
+      if (result.success) {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for contacting us. We will get back to you soon.",
+        });
+        form.reset();
+      } else {
+         toast({
+          title: "Uh oh!",
+          description: result.error,
+          variant: "destructive",
+        });
+      }
+    });
   }
 
   const breadcrumbItems = [
@@ -127,8 +139,8 @@ export default function HelpPage() {
                 </FormItem>
               )}
             />
-            <Button type="submit" size="lg" className="w-full py-7 text-xl gap-2" disabled={isSubmitting}>
-              {isSubmitting && <Loader2 className="h-6 w-6 animate-spin" />}
+            <Button type="submit" size="lg" className="w-full py-7 text-xl gap-2" disabled={isPending}>
+              {isPending && <Loader2 className="h-6 w-6 animate-spin" />}
               Send Message
             </Button>
           </form>
