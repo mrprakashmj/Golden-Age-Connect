@@ -1,8 +1,20 @@
-import { notFound } from 'next/navigation';
+"use client";
+
+import { useState } from 'react';
+import { notFound, useSearchParams } from 'next/navigation';
 import { articles } from '@/lib/data';
 import { AccessibleImage } from '@/components/accessible-image';
 import { SummarizeButton } from '@/components/summarize-button';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Languages } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 type ArticlePageProps = {
   params: {
@@ -38,23 +50,28 @@ const articleStyles = `
   }
 `;
 
-export async function generateStaticParams() {
-  return articles.map((article) => ({
-    slug: article.slug,
-  }));
-}
-
 export default function ArticlePage({ params }: ArticlePageProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const lang = searchParams.get('lang') || 'en';
+
   const article = articles.find((a) => a.slug === params.slug);
 
   if (!article) {
     notFound();
   }
 
+  const handleLangChange = (newLang: string) => {
+    router.push(`/articles/${params.slug}?lang=${newLang}`);
+  };
+  
+  const currentContent = article.translations[lang as keyof typeof article.translations] || article.translations.en;
+  const availableLanguages = Object.keys(article.translations);
+
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
     { label: 'Articles', href: '/#articles' },
-    { label: article.title },
+    { label: currentContent.title },
   ];
 
   return (
@@ -63,23 +80,41 @@ export default function ArticlePage({ params }: ArticlePageProps) {
       <div className="container mx-auto max-w-4xl px-4 py-12 md:py-20">
         <header className="mb-8">
           <Breadcrumbs items={breadcrumbItems} />
-          <h1 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">
-            {article.title}
-          </h1>
+          <div className="mt-4 flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+              {currentContent.title}
+            </h1>
+
+            {availableLanguages.length > 1 && (
+              <div className="flex items-center gap-2">
+                <Languages className="h-6 w-6 text-muted-foreground" />
+                <Select value={lang} onValueChange={handleLangChange}>
+                  <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder="Language" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {article.translations.en && <SelectItem value="en">English</SelectItem>}
+                    {article.translations.ta && <SelectItem value="ta">தமிழ் (Tamil)</SelectItem>}
+                    {article.translations.hi && <SelectItem value="hi">हिंदी (Hindi)</SelectItem>}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+          </div>
           <p className="mt-4 text-xl md:text-2xl text-muted-foreground">
-            {article.excerpt}
+            {currentContent.excerpt}
           </p>
         </header>
         
         <div className="my-10 flex justify-center">
-          <SummarizeButton content={article.content} />
+          <SummarizeButton content={currentContent.content} />
         </div>
 
         <article className="mx-auto max-w-none">
           <div className="mb-10 w-full overflow-hidden rounded-xl shadow-lg">
             <AccessibleImage
               src={article.imageUrl}
-              alt={article.excerpt}
+              alt={currentContent.excerpt}
               width={800}
               height={450}
               className="w-full object-cover"
@@ -87,9 +122,11 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               data-ai-hint={article.imageHint}
             />
           </div>
-          <div className="article-content" dangerouslySetInnerHTML={{ __html: article.content }} />
+          <div className="article-content" dangerouslySetInnerHTML={{ __html: currentContent.content }} />
         </article>
       </div>
     </>
   );
 }
+
+    

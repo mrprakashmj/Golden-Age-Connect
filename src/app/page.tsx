@@ -45,36 +45,39 @@ export default function Home() {
             Helpful Articles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {articles.map((article) => (
-              <Card key={article.slug} className="flex flex-col overflow-hidden rounded-xl border-2 shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                <div className="relative h-56 w-full">
-                   <Image
-                    src={article.imageUrl}
-                    alt={article.excerpt}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={article.imageHint}
-                  />
-                </div>
-                <CardHeader>
-                  <CardTitle className="text-2xl font-bold leading-tight">
-                    {article.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription className="text-base">
-                    {article.excerpt}
-                  </CardDescription>
-                </CardContent>
-                <div className="p-6 pt-0">
-                  <Button asChild size="lg" className="w-full text-lg">
-                    <Link href={`/articles/${article.slug}`}>
-                      Read More <ArrowRight className="ml-2 h-5 w-5" />
-                    </Link>
-                  </Button>
-                </div>
-              </Card>
-            ))}
+            {articles.map((article) => {
+              const content = article.translations.en;
+              return (
+                <Card key={article.slug} className="flex flex-col overflow-hidden rounded-xl border-2 shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                  <div className="relative h-56 w-full">
+                    <Image
+                      src={article.imageUrl}
+                      alt={content.excerpt}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={article.imageHint}
+                    />
+                  </div>
+                  <CardHeader>
+                    <CardTitle className="text-2xl font-bold leading-tight">
+                      {content.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <CardDescription className="text-base">
+                      {content.excerpt}
+                    </CardDescription>
+                  </CardContent>
+                  <div className="p-6 pt-0">
+                    <Button asChild size="lg" className="w-full text-lg">
+                      <Link href={`/articles/${article.slug}`}>
+                        Read More <ArrowRight className="ml-2 h-5 w-5" />
+                      </Link>
+                    </Button>
+                  </div>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -97,3 +100,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
